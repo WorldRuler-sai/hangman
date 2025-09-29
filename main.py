@@ -27,7 +27,8 @@ while d :
 
     # TODO-6: - Update the code below to tell the user how many lives they have left.
         st.write(f"****************************<???>/{lives} LIVES LEFT****************************")
-        guess = st.text_input("Guess a letter: ").lower()
+        for i in range(4,7):
+            st.text_input(f"Guess letter {i}:", key=f"guess_input_{i}")
 
     # TODO-4: - If the user has entered a letter they've already guessed, print the letter and let them know.
 
