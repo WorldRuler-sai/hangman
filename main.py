@@ -1,9 +1,10 @@
 import random
+import streamlit as st
 from hangman_words import word_list
 from hangman_art import stages,logo
 d = True
 Score = 0
-print(logo)
+st.write(logo)
 # TODO-1: - Update the word list to use the 'word_list' from hangman_words.py
 while d :
     lives = 6
@@ -17,7 +18,7 @@ while d :
     word_length = len(chosen_word)
     for position in range(word_length):
         placeholder += "_"
-    print("Word to guess: " + placeholder)
+    st.write("Word to guess: " + placeholder)
 
     game_over = False
     correct_letters = []
@@ -25,8 +26,8 @@ while d :
     while not game_over:
 
     # TODO-6: - Update the code below to tell the user how many lives they have left.
-        print(f"****************************<???>/{lives} LIVES LEFT****************************")
-        guess = input("Guess a letter: ").lower()
+        st.write(f"****************************<???>/{lives} LIVES LEFT****************************")
+        guess = st.text_input("Guess a letter: ").lower()
 
     # TODO-4: - If the user has entered a letter they've already guessed, print the letter and let them know.
 
@@ -35,42 +36,49 @@ while d :
         for letter in chosen_word:
             if letter == guess:
                 display += letter
+                st.write("Score +3")
+                Score += 3
                 correct_letters.append(guess)
             elif letter in correct_letters:
                 display += letter
             elif letter in display:
-                print("You have already guessed that letter.")
+                st.write("You have already guessed that letter.")
             else:
                 display += "_"
 
-        print("Word to guess: " + display)
+        st.write("Word to guess: " + display)
 
     # TODO-5: - If the letter is not in the chosen_word, print out the letter and let them know it's not in the word.
     #  e.g. You guessed d, that's not in the word. You lose a life.
 
         if guess not in chosen_word:
             lives -= 1
-            print(f"You guessed {guess}, that's not in the word. You lose a life.")
+            Score -= 2
+            st.write("Score - 2")
+            st.write(f"You guessed {guess}, that's not in the word. You lose a life.")
 
             if lives == 0:
                 game_over = True
             # TODO 7: - Update the print statement below to give the user the correct word they were trying to guess.
-                print(f"The word was {chosen_word}","\n","***********************YOU LOSE**********************")
+                st.write(f"The word was {chosen_word}","\n","***********************YOU LOSE**********************")
 
         if "_" not in display:
             game_over = True
-            print("****************************YOU WIN****************************")
+            st.write("Score + 4")
+            score += 4
+            st.write("****************************YOU WIN****************************")
 
     # TODO-2: - Update the code below to use the stages List from the file hangman_art.py
-        print(stages[lives])
+        st.write(stages[lives])
 
-g = input("Would you like to play again? (y/n): ").lower()
+g = st.text_input("Would you like to play again? (y/n): ").lower()
 
 if g == "n":
     d = False
-    print("Thank you for playing!")
+    st.write("Thank you for playing!")
 elif g == "y":
     d = True
+    st.write("Your Score is",Score)
 else:
     d = False
-    print("Thank you for playing!")
+    st.write("Thank you for playing!")
